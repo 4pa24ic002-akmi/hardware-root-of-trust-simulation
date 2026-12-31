@@ -34,3 +34,4 @@ data/demo_full_ota_state.json
 # Local backups and source archive (not part of the repository)
 backups/
 Mini_Project_Source.zip
+*.backup_*
