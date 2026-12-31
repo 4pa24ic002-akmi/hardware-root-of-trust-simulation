@@ -1,0 +1,914 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 21808
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 16 Tf
+18.3999999999999986 TL
+0 g
+56.6929133858267775 785.1970866141732586 Td
+(Product Requirements Document \(PRD\)) Tj
+T* (Project Title) Tj
+T* (Hardware Root of Trust-Enabled Trusted Boot, Secure Software) Tj
+T* (Updates, and Device Authentication) Tj
+T* (Project Type: Cybersecurity / Embedded Systems Security) Tj
+T* (Implementation Approach: Software Simulation with Web-Based) Tj
+T* (Dashboard) Tj
+T* (Target Level: Beginner-to-Intermediate Academic Project) Tj
+T* (Version: 1.0) Tj
+T* () Tj
+T* (1. Project Overview) Tj
+T* (The project aims to develop a unified security simulation that) Tj
+T* (demonstrates how an embedded or IoT device can establish trust from) Tj
+T* (its initial startup through software execution, updates, and) Tj
+T* (communication with external systems.) Tj
+T* (The proposed system combines six security mechanisms:) Tj
+T* () Tj
+T* (Hardware Root of Trust using a simulated PUF-based key.) Tj
+T* (Secure Bootloader Verification.) Tj
+T* (Kernel Signature Verification.) Tj
+T* (Root Filesystem Integrity Verification.) Tj
+T* (Secure OTA Update Verification with Rollback.) Tj
+T* (Device Authentication.) Tj
+T* () Tj
+T* (The prototype will demonstrate how these mechanisms work together to) Tj
+T* (protect a device against unauthorized firmware, software tampering,) Tj
+T* (malicious updates, and unauthorized device access.) Tj
+T* (The initial implementation will use software simulation rather than) Tj
+T* (physical hardware. A web dashboard will provide a visual interface to) Tj
+T* (monitor security operations, verification results, device status, and) Tj
+T* (simulated attacks.) Tj
+T* (2. Problem Statement) Tj
+T* (IoT and embedded devices are increasingly exposed to security threats) Tj
+T* (because attackers may attempt to modify firmware, replace boot) Tj
+T* (components, install unauthorized software updates, or impersonate) Tj
+T* (legitimate devices.) Tj
+T* (A device that cannot verify its software and identity may execute) Tj
+T* (malicious code or communicate with unauthorized systems.) Tj
+T* (Although individual security mechanisms exist, integrating) Tj
+T* (hardware-rooted identity, trusted boot, software integrity verification,) Tj
+T* (secure updates, and device authentication into one demonstrable) Tj
+T* (system presents an engineering challenge.) Tj
+T* (This project proposes a unified prototype that demonstrates these) Tj
+T* (security mechanisms through a connected security workflow.) Tj
+T* (3. Project Objectives) Tj
+T* (The primary objectives are to:) Tj
+T* () Tj
+T* (Simulate a device-specific hardware identity using a PUF-inspired) Tj
+T* (mechanism.) Tj
+T* (Generate a cryptographic key from the simulated device response.) Tj
+T* (Verify the authenticity of boot components before allowing execution.) Tj
+T* (Verify kernel signatures and root filesystem integrity.) Tj
+T* (Validate software update packages before installation.) Tj
+T* (Support simulated A/B updates and rollback after an unsuccessful) Tj
+T* (update.) Tj
+T* (Authenticate devices before allowing secure communication.) Tj
+T* (Provide a web dashboard to monitor all security operations.) Tj
+T* (Demonstrate how the system responds to tampering and unauthorized) Tj
+T* (access.) Tj
+T* () Tj
+T* (4. Target Users) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (User) Tj
+T* (Purpose) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (IoT device developers) Tj
+T* (Understand integrated device security) Tj
+T* () Tj
+T* () Tj
+T* (Embedded systems engineers) Tj
+T* (Study trusted boot and secure updates) Tj
+T* () Tj
+T* () Tj
+T* (Cybersecurity students) Tj
+T* (Learn practical security mechanisms) Tj
+T* () Tj
+T* () Tj
+T* (System administrators) Tj
+T* (Monitor simulated device trust status) Tj
+T* () Tj
+T* () Tj
+T* (Academic evaluators) Tj
+T* (Assess security workflow and implementation) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (5. Expected Scope) Tj
+T* (5.1 Hardware Root of Trust and PUF Simulation) Tj
+T* (Problem addressed: A device needs a trusted identity and a secure) Tj
+T* (foundation for generating or protecting cryptographic credentials.) Tj
+T* (Proposed solution:) Tj
+T* () Tj
+T* (Simulate an SRAM PUF response using a device-specific pattern.) Tj
+T* (Generate a cryptographic key using a key-derivation process.) Tj
+T* (Associate the derived identity with a simulated device.) Tj
+T* (Demonstrate that different simulated devices have different responses.) Tj
+T* () Tj
+T* (Expected output:) Tj
+T* () Tj
+T* (Simulated PUF response.) Tj
+T* (Derived device identifier or key.) Tj
+T* (Device registration status.) Tj
+T* (Key-generation event logs.) Tj
+T* () Tj
+T* (Scope limitation: This phase simulates PUF behaviour. It does not) Tj
+T* (implement a physical SRAM PUF or demonstrate resistance to physical) Tj
+T* (attacks.) Tj
+T* (5.2 Secure Bootloader Verification) Tj
+T* (Problem addressed: An attacker may replace or modify the bootloader) Tj
+T* (to execute malicious code during startup.) Tj
+T* (Proposed solution:) Tj
+T* () Tj
+T* (Create a simulated bootloader image.) Tj
+T* (Generate a digital signature for the trusted image.) Tj
+T* (Verify the signature before allowing the simulated boot process to) Tj
+T* (continue.) Tj
+T* (Reject modified or unsigned bootloader images.) Tj
+T* () Tj
+T* (Expected output:) Tj
+T* () Tj
+T* (Bootloader verification status.) Tj
+T* (Successful or failed boot decision.) Tj
+T* (Tampering detection message.) Tj
+T* (Verification logs.) Tj
+T* () Tj
+T* (5.3 Kernel Signature Verification) Tj
+T* (Problem addressed: An unauthorized or modified operating-system) Tj
+T* (kernel may compromise the entire device.) Tj
+T* (Proposed solution:) Tj
+T* () Tj
+T* (Create a simulated kernel image.) Tj
+T* (Sign the trusted kernel using a private signing key.) Tj
+T* (Verify the signature using the corresponding public key.) Tj
+T* (Prevent the simulated system from proceeding when verification fails.) Tj
+T* () Tj
+T* (Expected output:) Tj
+T* () Tj
+T* (Kernel signature verification result.) Tj
+T* (Trusted or untrusted kernel status.) Tj
+T* (Unauthorized modification alert.) Tj
+T* () Tj
+T* (5.4 Root Filesystem Integrity Verification) Tj
+T* (Problem addressed: Attackers may modify system files, libraries,) Tj
+T* (configuration files, or executable components after the boot process.) Tj
+T* (Proposed solution:) Tj
+T* () Tj
+T* (Create a simulated root filesystem containing selected system files.) Tj
+T* (Generate SHA-256 hashes for trusted files.) Tj
+T* (Compare current file hashes with the trusted reference values.) Tj
+T* (Detect modified, missing, or unexpected files.) Tj
+T* () Tj
+T* (Expected output:) Tj
+T* () Tj
+T* (Filesystem integrity report.) Tj
+T* (List of verified files.) Tj
+T* (List of modified or missing files.) Tj
+T* (Integrity failure alert.) Tj
+T* () Tj
+T* (Possible enhancement: Integrate a verified filesystem approach such as) Tj
+T* (dm-verity in a later Linux-based implementation.) Tj
+T* (5.5 Secure OTA Update Verification and Rollback) Tj
+T* (Problem addressed: Unauthorized, corrupted, or unsuccessful software) Tj
+T* (updates can compromise device security or make the device unusable.) Tj
+T* (Proposed solution:) Tj
+T* () Tj
+T* (Create simulated firmware update packages.) Tj
+T* (Digitally sign update packages.) Tj
+T* (Verify package signatures before installation.) Tj
+T* (Reject unsigned or modified packages.) Tj
+T* (Simulate two update slots: Slot A and Slot B.) Tj
+T* (Install updates into the inactive slot.) Tj
+T* (Perform a simulated health check.) Tj
+T* (Roll back to the previous slot if the update fails.) Tj
+T* () Tj
+T* (Expected output:) Tj
+T* () Tj
+T* (Update signature verification status.) Tj
+T* (Installation status.) Tj
+T* (Active firmware slot.) Tj
+T* (Update success or failure message.) Tj
+T* (Rollback status.) Tj
+T* () Tj
+T* (5.6 Device Authentication) Tj
+T* (Problem addressed: Unauthorized devices may attempt to connect to a) Tj
+T* (server or impersonate a legitimate device.) Tj
+T* (Proposed solution:) Tj
+T* () Tj
+T* (Register simulated devices using their generated credentials.) Tj
+T* (Implement a challenge-response authentication process.) Tj
+T* (Generate a random challenge \(nonce\) for each authentication attempt.) Tj
+T* (Verify the response using a cryptographic mechanism such as HMAC.) Tj
+T* (Accept legitimate devices and reject invalid authentication attempts.) Tj
+T* () Tj
+T* (Expected output:) Tj
+T* () Tj
+T* (Device authentication status.) Tj
+T* (Successful or failed login/connection attempt.) Tj
+T* (Authentication event logs.) Tj
+T* (Unauthorized device alert.) Tj
+T* () Tj
+T* (Possible enhancement: Add mutual TLS \(mTLS\) for authenticated and) Tj
+T* (encrypted communication.) Tj
+T* () Tj
+T* (6. Integrated System Workflow) Tj
+T* (The prototype will demonstrate the following overall workflow:) Tj
+T* () Tj
+T* (Device initialization: A simulated device is registered.) Tj
+T* (Root of Trust establishment: A PUF-inspired response is generated and) Tj
+T* (used to derive a device credential.) Tj
+T* (Bootloader verification: The bootloader signature is checked.) Tj
+T* (Kernel verification: The kernel signature is checked.) Tj
+T* (Filesystem verification: Critical system files are checked for) Tj
+T* (unauthorized modification.) Tj
+T* (Trusted device operation: The simulated device is marked trusted if the) Tj
+T* (required checks pass.) Tj
+T* (Secure OTA update: An update package is verified before installation.) Tj
+T* (Rollback: A failed update triggers recovery to the previous working) Tj
+T* (version.) Tj
+T* (Device authentication: The device proves its identity when) Tj
+T* (communicating with the server.) Tj
+T* () Tj
+T* (Important: Secure boot is a startup verification sequence. OTA updates) Tj
+T* (and device authentication are lifecycle operations that occur during) Tj
+T* (normal device operation, rather than simply being the final steps of the) Tj
+T* (boot sequence.) Tj
+T* (7. Proposed System Architecture) Tj
+T* (The system will consist of five main layers.) Tj
+T* (Layer 1: Device Identity and Root of Trust) Tj
+T* () Tj
+T* (Simulated PUF response generation.) Tj
+T* (Key derivation.) Tj
+T* (Device identity management.) Tj
+T* () Tj
+T* (Layer 2: Trusted Boot) Tj
+T* () Tj
+T* (Bootloader signature verification.) Tj
+T* (Kernel signature verification.) Tj
+T* (Filesystem integrity verification.) Tj
+T* () Tj
+T* (Layer 3: Secure Update Management) Tj
+T* () Tj
+T* (Update package generation.) Tj
+T* (Digital signature validation.) Tj
+T* (A/B update simulation.) Tj
+T* (Rollback mechanism.) Tj
+T* () Tj
+T* (Layer 4: Device Authentication) Tj
+T* () Tj
+T* (Device registration.) Tj
+T* (Challenge-response verification.) Tj
+T* (Authentication decision.) Tj
+T* () Tj
+T* (Layer 5: Web Dashboard and Monitoring) Tj
+T* () Tj
+T* (Device status.) Tj
+T* (Boot verification results.) Tj
+T* (Filesystem integrity reports.) Tj
+T* (OTA update status.) Tj
+T* (Authentication logs.) Tj
+T* (Security alerts.) Tj
+T* () Tj
+T* (8. Functional Requirements) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (ID) Tj
+T* (Requirement) Tj
+T* (Expected behaviour) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (FR-01) Tj
+T* (Device registration) Tj
+T* (Register a simulated device) Tj
+T* () Tj
+T* () Tj
+T* (FR-02) Tj
+T* (PUF simulation) Tj
+T* (Generate a device-specific simulated response) Tj
+T* () Tj
+T* () Tj
+T* (FR-03) Tj
+T* (Key derivation) Tj
+T* (Derive a cryptographic credential) Tj
+T* () Tj
+T* () Tj
+T* (FR-04) Tj
+T* (Bootloader verification) Tj
+T* (Reject an invalid bootloader signature) Tj
+T* () Tj
+T* () Tj
+T* (FR-05) Tj
+T* (Kernel verification) Tj
+T* (Reject an invalid kernel signature) Tj
+T* () Tj
+T* () Tj
+T* (FR-06) Tj
+T* (Filesystem integrity) Tj
+T* (Detect modified or missing files) Tj
+T* () Tj
+T* () Tj
+T* (FR-07) Tj
+T* (OTA verification) Tj
+T* (Reject unsigned or modified updates) Tj
+T* () Tj
+T* () Tj
+T* (FR-08) Tj
+T* (Rollback) Tj
+T* (Restore the previous slot after simulated failure) Tj
+T* () Tj
+T* () Tj
+T* (FR-09) Tj
+T* (Device authentication) Tj
+T* (Reject unauthorized devices) Tj
+T* () Tj
+T* () Tj
+T* (FR-10) Tj
+T* (Dashboard) Tj
+T* (Display device security status) Tj
+T* () Tj
+T* () Tj
+T* (FR-11) Tj
+T* (Security logs) Tj
+T* (Record verification and attack events) Tj
+T* () Tj
+T* () Tj
+T* (FR-12) Tj
+T* (Attack simulation) Tj
+T* (Allow controlled tampering tests) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (9. Non-Functional Requirements) Tj
+T* () Tj
+T* (Security: Use established cryptographic libraries and algorithms.) Tj
+T* (Reliability: Verification failures must result in a safe rejection.) Tj
+T* (Usability: The dashboard should be understandable to beginners.) Tj
+T* (Performance: Security checks should complete within a reasonable time) Tj
+T* (on a standard laptop.) Tj
+T* (Maintainability: Each security mechanism should be implemented as a) Tj
+T* (separate module.) Tj
+T* (Traceability: Security events should be recorded with timestamps and) Tj
+T* (results.) Tj
+T* (Portability: The initial prototype should run on a Windows development) Tj
+T* (environment.) Tj
+T* () Tj
+T* (10. Proposed Technology Stack) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Component) Tj
+T* (Proposed technology) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Programming language) Tj
+T* (Python) Tj
+T* () Tj
+T* () Tj
+T* (Backend) Tj
+T* (FastAPI) Tj
+T* () Tj
+T* () Tj
+T* (Frontend) Tj
+T* (HTML, CSS, JavaScript) Tj
+T* () Tj
+T* () Tj
+T* (Cryptographic operations) Tj
+T* (Python cryptography library) Tj
+T* () Tj
+T* () Tj
+T* (Hashing) Tj
+T* (SHA-256) Tj
+T* () Tj
+T* () Tj
+T* (Digital signatures) Tj
+T* (Ed25519 or RSA) Tj
+T* () Tj
+T* () Tj
+T* (Authentication) Tj
+T* (HMAC challenge-response) Tj
+T* () Tj
+T* () Tj
+T* (Database) Tj
+T* (SQLite) Tj
+T* () Tj
+T* () Tj
+T* (Dashboard) Tj
+T* (HTML/CSS/JavaScript) Tj
+T* () Tj
+T* () Tj
+T* (Development environment) Tj
+T* (Visual Studio Code) Tj
+T* () Tj
+T* () Tj
+T* (Future virtual TPM) Tj
+T* (swtpm) Tj
+T* () Tj
+T* () Tj
+T* (Future embedded Linux testing) Tj
+T* (QEMU and U-Boot Sandbox) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (The technology choices may be adjusted during implementation based) Tj
+T* (on compatibility and available development resources.) Tj
+T* (11. Dashboard Requirements) Tj
+T* (The web dashboard should include the following pages or sections:) Tj
+T* (A. Main Overview) Tj
+T* () Tj
+T* (Total registered devices.) Tj
+T* (Trusted devices.) Tj
+T* (Untrusted devices.) Tj
+T* (Latest security events.) Tj
+T* () Tj
+T* (B. Device Identity) Tj
+T* () Tj
+T* (Device identifier.) Tj
+T* (Simulated PUF response status.) Tj
+T* (Credential generation status.) Tj
+T* () Tj
+T* (C. Secure Boot) Tj
+T* () Tj
+T* (Bootloader verification result.) Tj
+T* (Kernel verification result.) Tj
+T* (Filesystem integrity result.) Tj
+T* (Overall boot trust decision.) Tj
+T* () Tj
+T* (D. OTA Updates) Tj
+T* () Tj
+T* (Current firmware version.) Tj
+T* (Available update version.) Tj
+T* (Signature verification result.) Tj
+T* (Active update slot.) Tj
+T* (Rollback status.) Tj
+T* () Tj
+T* (E. Device Authentication) Tj
+T* () Tj
+T* (Authentication requests.) Tj
+T* (Accepted devices.) Tj
+T* (Rejected devices.) Tj
+T* (Authentication logs.) Tj
+T* () Tj
+T* (F. Security Testing) Tj
+T* () Tj
+T* (Modify a simulated bootloader.) Tj
+T* (Modify a simulated kernel.) Tj
+T* (Tamper with a filesystem file.) Tj
+T* (Upload or select an invalid update.) Tj
+T* (Attempt authentication with an unregistered device.) Tj
+T* () Tj
+T* (12. Attack Scenarios and Expected Solutions) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Attack scenario) Tj
+T* (System response) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Modified bootloader) Tj
+T* (Reject signature and stop simulated boot) Tj
+T* () Tj
+T* () Tj
+T* (Modified kernel) Tj
+T* (Reject kernel verification) Tj
+T* () Tj
+T* () Tj
+T* (Modified system file) Tj
+T* (Detect hash mismatch) Tj
+T* () Tj
+T* () Tj
+T* (Unsigned OTA package) Tj
+T* (Reject update) Tj
+T* () Tj
+T* () Tj
+T* (Corrupted update package) Tj
+T* (Detect signature or integrity failure) Tj
+T* () Tj
+T* () Tj
+T* (Failed update health check) Tj
+T* (Roll back to previous slot) Tj
+T* () Tj
+T* () Tj
+T* (Unregistered device) Tj
+T* (Reject authentication) Tj
+T* () Tj
+T* () Tj
+T* (Invalid challenge response) Tj
+T* (Deny authentication) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (The prototype should demonstrate both normal operation and failure) Tj
+T* (handling.) Tj
+T* (13. Project Deliverables) Tj
+T* (The expected final deliverables are:) Tj
+T* () Tj
+T* (Working Python-based security simulation.) Tj
+T* (Simulated PUF and device identity module.) Tj
+T* (Bootloader and kernel signature verification modules.) Tj
+T* (Filesystem integrity verification module.) Tj
+T* (Secure OTA update and rollback simulation.) Tj
+T* (Device authentication module.) Tj
+T* (Web-based monitoring dashboard.) Tj
+T* (Attack simulation and test cases.) Tj
+T* (Source code with modular structure.) Tj
+T* (Technical documentation.) Tj
+T* (System architecture diagram and workflow.) Tj
+T* (Final project presentation and demonstration.) Tj
+T* () Tj
+T* (14. Development Phases) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Phase) Tj
+T* (Development activity) Tj
+T* (Completion outcome) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Phase 1) Tj
+T* (Python and VS Code setup) Tj
+T* (Working development environment) Tj
+T* () Tj
+T* () Tj
+T* (Phase 2) Tj
+T* (PUF and key simulation) Tj
+T* (Device identity generated) Tj
+T* () Tj
+T* () Tj
+T* (Phase 3) Tj
+T* (Digital signature implementation) Tj
+T* (Signing and verification working) Tj
+T* () Tj
+T* () Tj
+T* (Phase 4) Tj
+T* (Secure boot simulation) Tj
+T* (Bootloader and kernel checks working) Tj
+T* () Tj
+T* () Tj
+T* (Phase 5) Tj
+T* (Filesystem integrity) Tj
+T* (File tampering detected) Tj
+T* () Tj
+T* () Tj
+T* (Phase 6) Tj
+T* (OTA update simulation) Tj
+T* (Signed update and rollback working) Tj
+T* () Tj
+T* () Tj
+T* (Phase 7) Tj
+T* (Device authentication) Tj
+T* (Challenge-response working) Tj
+T* () Tj
+T* () Tj
+T* (Phase 8) Tj
+T* (Web dashboard) Tj
+T* (All modules connected) Tj
+T* () Tj
+T* () Tj
+T* (Phase 9) Tj
+T* (Security testing) Tj
+T* (Attack scenarios demonstrated) Tj
+T* () Tj
+T* () Tj
+T* (Phase 10) Tj
+T* (Documentation and presentation) Tj
+T* (Final project ready) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (15. Acceptance Criteria) Tj
+T* (The project will be considered successful when:) Tj
+T* () Tj
+T* (A simulated device can generate a repeatable device-specific credential.) Tj
+T* (A valid bootloader signature is accepted and an invalid signature is) Tj
+T* (rejected.) Tj
+T* (A valid kernel signature is accepted and a modified kernel is rejected.) Tj
+T* (Filesystem modification is detected.) Tj
+T* (A valid signed update can be installed in the simulated inactive slot.) Tj
+T* (An invalid update is rejected.) Tj
+T* (A failed update triggers rollback to the previous working slot.) Tj
+T* (A registered device can authenticate successfully.) Tj
+T* (An unregistered device or invalid challenge response is rejected.) Tj
+T* (The dashboard displays the results of all six security mechanisms.) Tj
+T* (Security events are recorded and available for review.) Tj
+T* () Tj
+T* (16. Out of Scope for the Initial Version) Tj
+T* (The following features are not required for the first prototype:) Tj
+T* () Tj
+T* (Physical SRAM PUF implementation.) Tj
+T* (Custom hardware security chip design.) Tj
+T* (Production-grade TPM integration.) Tj
+T* (Real embedded-device firmware deployment.) Tj
+T* (Real-world OTA deployment to physical IoT devices.) Tj
+T* (Production certificate authority infrastructure.) Tj
+T* (Commercial-scale device management.) Tj
+T* (Formal security certification.) Tj
+T* (Protection against advanced physical attacks.) Tj
+T* () Tj
+T* (These can be considered future enhancements.) Tj
+T* (17. Risks and Limitations) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Risk) Tj
+T* (Mitigation) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (Simulated PUF may be mistaken for real hardware security) Tj
+T* (Clearly label it as a software simulation) Tj
+T* () Tj
+T* () Tj
+T* (Cryptographic implementation errors) Tj
+T* (Use established libraries instead of custom cryptographic algorithms) Tj
+T* () Tj
+T* () Tj
+T* (Windows compatibility limitations) Tj
+T* (Begin with Python simulation; use WSL2/Linux for advanced tools if) Tj
+T* (required) Tj
+T* () Tj
+T* () Tj
+T* (Integration complexity) Tj
+T* (Build and test each module independently) Tj
+T* () Tj
+T* () Tj
+T* (Incorrect rollback behaviour) Tj
+T* (Test success, failure, and recovery scenarios) Tj
+T* () Tj
+T* () Tj
+T* (False confidence from simulation) Tj
+T* (Document the difference between demonstration and production) Tj
+T* (security) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (18. Future Enhancements) Tj
+T* (After completing the software prototype, the system may be extended) Tj
+T* (with:) Tj
+T* () Tj
+T* (Physical SRAM PUF hardware.) Tj
+T* (TPM 2.0 or a virtual TPM.) Tj
+T* (U-Boot verified boot.) Tj
+T* (Linux kernel and dm-verity integration.) Tj
+T* (RAUC, SWUpdate, or Mender for real update management.) Tj
+T* (Mutual TLS device authentication.) Tj
+T* (Hardware-backed key protection.) Tj
+T* (Testing on an ESP32 or suitable STM32 development board.) Tj
+T* () Tj
+T* (19. Expected Final Outcome) Tj
+T* (The final outcome will be a unified, modular cybersecurity prototype that) Tj
+T* (demonstrates how a device can establish identity, verify its software) Tj
+T* (during startup, detect unauthorized filesystem changes, securely install) Tj
+T* (software updates, recover from failed updates, and authenticate itself) Tj
+T* (before communication.) Tj
+T* (The web dashboard will provide a clear view of these operations and) Tj
+T* (demonstrate how the six mechanisms contribute to a connected device) Tj
+T* (security architecture.) Tj
+T* (Project positioning: This is an educational software prototype) Tj
+T* (demonstrating the integration of established security mechanisms. It is) Tj
+T* (not a claim of a new cryptographic primitive, a physical hardware Root) Tj
+T* (of Trust, or a production-certified embedded security platform.) Tj
+T* () Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 3.0.1)
+/CreationDate (D:20261128124318+05'30')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000022013 00000 n 
+0000023830 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000022070 00000 n 
+0000022195 00000 n 
+0000022325 00000 n 
+0000022458 00000 n 
+0000022595 00000 n 
+0000022718 00000 n 
+0000022847 00000 n 
+0000022979 00000 n 
+0000023115 00000 n 
+0000023243 00000 n 
+0000023370 00000 n 
+0000023499 00000 n 
+0000023632 00000 n 
+0000023734 00000 n 
+0000024078 00000 n 
+0000024164 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <FA5C0AEF558007A226D4940AAB35198D> <FA5C0AEF558007A226D4940AAB35198D> ]
+>>
+startxref
+24268
+%%EOF

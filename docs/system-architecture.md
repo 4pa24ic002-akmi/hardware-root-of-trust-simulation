@@ -1,0 +1,142 @@
+# System Architecture
+
+## 1. Purpose and scope
+
+This document describes the architecture of the **educational software
+simulation** of a device security lifecycle. The system demonstrates six
+security mechanisms and exposes their state through a FastAPI backend and a
+responsive web dashboard.
+
+It is **not** a physical hardware root of trust, a TPM, real secure boot, mTLS,
+or an OTA deployment system. See `docs/known-limitations.md`.
+
+## 2. Design principles
+
+| Principle | How it is applied |
+| --- | --- |
+| Modular mechanisms | One package per security mechanism under `app/modules/`. |
+| Fail closed | Any verification error stops the workflow; no test bypasses verification. |
+| Key separation | Bootloader, kernel and update signing use different Ed25519 identities and domain prefixes. Authentication uses an HKDF-derived credential with its own purpose label. |
+| No secret persistence | Private keys live in `keys/` outside `app/`; raw credentials and HMAC responses are never stored in SQLite or logged. |
+| Explicit simulation | The PUF seed is a public, labelled constant; all reports state that results are simulated. |
+| Observable outcomes | A central `SecurityEventLog` records timestamped, device-attributed events for every stage. |
+| Safe testing | Controlled tampering helpers operate only on fixed, server-owned artefacts and keep backups outside the protected directory. |
+
+## 3. Layered view
+
+```text
+┌───────────────────────────────────────────────────────────────────────┐
+│ Presentation        app/static/index.html, style.css, app.js          │
+│                     Overview / Identity / Boot / OTA / Auth / Tests    │
+├───────────────────────────────────────────────────────────────────────┤
+│ API                 app/main.py, app/api/routes.py, schemas.py        │
+│                     Validated REST endpoints; no client-supplied paths│
+├───────────────────────────────────────────────────────────────────────┤
+│ Service layer       app/api/services.py (DashboardService)            │
+│                     Controlled operations, package registry, locks    │
+├───────────────────────────────────────────────────────────────────────┤
+│ Orchestration       app/core/security_orchestrator.py                 │
+│                     boot_workflow.py, security_events.py, status.py   │
+├───────────────────────────────────────────────────────────────────────┤
+│ Mechanisms          puf/  secure_boot/  kernel_verification/          │
+│                     filesystem_integrity/  ota/  authentication/      │
+├───────────────────────────────────────────────────────────────────────┤
+│ Persistence         SQLite device registry; JSON OTA state;           │
+│                     JSON filesystem manifest; key files in keys/      │
+└───────────────────────────────────────────────────────────────────────┘
+```
+
+## 4. Module responsibilities
+
+| Module | Responsibility | Key public API |
+| --- | --- | --- |
+| `app/modules/puf` | Simulated PUF response, device identity, HKDF credential derivation | `SimulatedPUFService`, `derive_credential`, `simulate_puf_response` |
+| `app/modules/secure_boot` | Ed25519 signing/verification of the bootloader image | `sign_bootloader`, `verify_bootloader_signature`, `get_bootloader_status` |
+| `app/modules/kernel_verification` | Separate kernel signing identity and signature verification | `sign_kernel`, `verify_kernel_signature`, `get_kernel_status` |
+| `app/modules/filesystem_integrity` | Write-once SHA-256 manifest and per-file integrity report | `create_trusted_manifest`, `verify_filesystem_integrity` |
+| `app/modules/ota` | Signed update packages, A/B slots, health check, rollback, history | `create_update_package`, `verify_update_package`, `OTAUpdater` |
+| `app/modules/authentication` | Fresh nonce, HMAC response, constant-time verification, replay/expiry | `AuthenticationService`, `compute_response` |
+| `app/core` | Sequential boot workflow, unified orchestration, central event log | `run_trusted_boot`, `DeviceSecurityOrchestrator`, `SecurityEventLog` |
+| `app/api` | HTTP interface and safe controlled demonstrations | `create_app`, `create_router`, `DashboardService` |
+
+## 5. Trust boundaries and artefacts
+
+| Artefact | Location | Secret? | Notes |
+| --- | --- | --- | --- |
+| Development private keys | `keys/*.pem` | **Yes** | Outside `app/`; never served or returned by the API. |
+| Public verification keys | `keys/*_public.pem` | No | Used by verification stages. |
+| Device registry | `data/phase1_devices.db` | No | Stores public ID, timestamp and one-way response commitment only. |
+| Bootloader/kernel images + signatures | `simulated_device/{bootloader,kernel}/` | No | Signatures are public; private keys are elsewhere. |
+| Simulated root filesystem | `simulated_device/rootfs/` | No | Four sample files. |
+| Trusted manifest | `trust_manifest/rootfs_manifest.json` | No | Write-once; outside the rootfs; never regenerated by verification. |
+| Update packages | `simulated_device/updates/` | No | Signed JSON; API addresses them by ID. |
+| OTA slot state | `data/ota_state.json` | No | Active slot, versions, history. |
+
+## 6. Boot workflow
+
+```text
+Load/establish simulated device identity (PUF reproducibility)
+        │
+        ▼
+Verify bootloader signature ──── fail ──► BOOT_STOPPED (bootloader)
+        │ pass
+        ▼
+Verify kernel signature ───────── fail ──► BOOT_STOPPED (kernel)
+        │ pass
+        ▼
+Verify filesystem integrity ───── fail ──► UNTRUSTED (filesystem)
+        │ pass
+        ▼
+TRUSTED — lifecycle operations allowed
+```
+
+`run_trusted_boot()` calls each module's existing verification API. Later
+stages are not executed after an earlier failure. `BootOutcome.reason` carries
+the workflow-level reason, while each stage reason is retained in the central
+event log.
+
+## 7. Lifecycle workflow (after trusted boot)
+
+```text
+authenticate_device()   → challenge → HMAC response → constant-time verify
+apply_update(package)   → verify signature + target → version policy
+                        → stage into inactive slot → simulated health check
+                        → activate on success / rollback on failure
+```
+
+Updates require a successful authentication in addition to a trusted boot.
+This gating lives in the orchestrator, not in individual modules.
+
+## 8. Event flow
+
+Every registration, boot stage, authentication attempt and update decision is
+recorded as a `SecurityEvent` with UTC timestamp, device ID, category, action,
+success flag, reason and detail. Events are exposed through `GET /api/events`
+and rendered in the dashboard's Event Logs table. No event contains a
+credential, HMAC response or private key.
+
+## 9. Cryptographic primitives
+
+| Purpose | Primitive | Library |
+| --- | --- | --- |
+| Deterministic simulated PUF pattern | HMAC-SHA256 with public labelled seed | `hashlib`/`hmac` |
+| Credential derivation | HKDF-SHA256 with purpose/device binding | `cryptography` |
+| Bootloader/kernel/package authenticity | Ed25519 over domain-separated SHA-256 digest | `cryptography` |
+| Filesystem integrity | SHA-256 manifest with self-checksum | `hashlib` |
+| Device response | HMAC-SHA256 with `compare_digest` verification | `hashlib`/`hmac` |
+
+## 10. Extensibility
+
+- Add a new mechanism as a package under `app/modules/` with its own errors,
+  keys and verification logic; expose a read-only status function.
+- Add its stage to `run_trusted_boot()` and a category in
+  `app/core/security_status.py`.
+- Add a controlled operation to `DashboardService` with fixed artefacts, then
+  a route in `app/api/routes.py` and a card in `app/static/index.html`.
+- Never accept arbitrary paths from an API client; reference server-owned IDs.
+
+## 11. Technology stack
+
+Python 3.12, FastAPI 0.115.6, Uvicorn 0.34.0, `cryptography` 44.0.3,
+httpx 0.28.1 (test client), pytest 8.3.5, SQLite (stdlib), plain HTML/CSS/JS.
+All versions are pinned in `requirements.txt`.

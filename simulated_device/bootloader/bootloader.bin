@@ -1,0 +1,5 @@
+SIMULATED-BOOTLOADER-IMAGE
+format=phase2-sample-v1
+version=1.0.0
+note=software-simulation-only
+payload=example-boot-instructions

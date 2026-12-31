@@ -1,0 +1,30 @@
+"""Consistent status values shared by the integrated security workflow."""
+
+from __future__ import annotations
+
+# Overall simulated device trust state.
+TRUSTED = "TRUSTED"
+UNTRUSTED = "UNTRUSTED"
+UNKNOWN = "UNKNOWN"
+
+# Central event categories.
+CATEGORY_IDENTITY = "identity"
+CATEGORY_BOOT = "boot"
+CATEGORY_AUTHENTICATION = "authentication"
+CATEGORY_UPDATE = "update"
+CATEGORY_LIFECYCLE = "lifecycle"
+
+CATEGORIES = (
+    CATEGORY_IDENTITY,
+    CATEGORY_BOOT,
+    CATEGORY_AUTHENTICATION,
+    CATEGORY_UPDATE,
+    CATEGORY_LIFECYCLE,
+)
+
+# Orchestrator-specific reason codes.
+REASON_DEVICE_REGISTERED = "DEVICE_REGISTERED"
+REASON_IDENTITY_ESTABLISHED = "IDENTITY_ESTABLISHED"
+REASON_IDENTITY_FAILED = "IDENTITY_FAILED"
+REASON_DEVICE_NOT_TRUSTED = "DEVICE_NOT_TRUSTED"
+REASON_UPDATE_UNAUTHORIZED = "UPDATE_UNAUTHORIZED"

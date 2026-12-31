@@ -1,0 +1,5 @@
+SIMULATED-KERNEL-IMAGE
+format=phase3-sample-v1
+version=5.10.0-simulated
+note=software-simulation-only
+payload=example-kernel-entries

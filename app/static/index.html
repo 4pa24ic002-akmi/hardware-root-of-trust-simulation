@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Dashboard — Hardware Root of Trust Simulation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V5l-8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.5 11 15l4.5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>PUFRoot</strong>
+        <small>Hardware Root of Trust</small>
+      </div>
+    </div>
+
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+      <svg viewBox="0 0 24 24" fill="none"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <nav class="nav" aria-label="Sections">
+      <button class="nav-item active" type="button" data-page="overview" title="Overview">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" type="button" data-page="identity" title="Device Identity">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 11a3 3 0 0 0-3 3c0 3 1 6 3 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 11a3 3 0 0 1 3 3c0 2-.5 4-1.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 14a3.5 3.5 0 0 1 7 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 10a6 6 0 0 1 12 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 8a9 9 0 0 1 17 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Device Identity</span>
+      </button>
+      <button class="nav-item" type="button" data-page="boot" title="Trusted Boot">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 12c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3v7Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Trusted Boot</span>
+      </button>
+      <button class="nav-item" type="button" data-page="ota" title="OTA Management">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M7 16h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 14c0-1.5 1.5-2 3-2s3 .5 3 2-3 2-3 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>OTA Management</span>
+      </button>
+      <button class="nav-item" type="button" data-page="auth" title="Device Authentication">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="4" stroke="currentColor" stroke-width="1.6"/><path d="m10.8 12.2 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m17 6 2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Device Authentication</span>
+      </button>
+      <button class="nav-item" type="button" data-page="testing" title="Security Testing">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3l-5-9V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Security Testing</span>
+      </button>
+      <button class="nav-item" type="button" data-page="events" title="Event Logs">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Event Logs</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer" id="simulation-indicator">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Simulation mode</strong>
+        <small>Local · 127.0.0.1</small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-nav" id="mobile-nav-toggle" type="button" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div>
+          <p class="breadcrumb">PUFRoot / <span id="current-page-label">Overview</span></p>
+          <h1 id="page-title">Overview</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="device-chip"><span>DEVICE</span><strong id="top-device">—</strong></div>
+        <span class="status-pill neutral" id="trust-badge">UNKNOWN</span>
+        <button class="btn ghost" id="global-refresh" type="button">Refresh</button>
+        <button class="btn danger-ghost" id="reset-btn" type="button">Reset simulation</button>
+      </div>
+    </header>
+
+    <div class="alert error" id="global-error" role="alert" hidden></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <main class="content">
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="page-overview" aria-label="Overview">
+        <div class="section-head">
+          <div><h2>Security Overview</h2><p>Live posture of the simulated device and its verification chain.</p></div>
+          <span class="pill violet">SIMULATED DEVICE</span>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-card"><span class="metric-icon cyan">◈</span><div><p>Total Simulated Devices</p><strong id="stat-devices">—</strong></div></article>
+          <article class="metric-card"><span class="metric-icon green">✓</span><div><p>Trusted Devices</p><strong id="stat-trusted">—</strong></div></article>
+          <article class="metric-card"><span class="metric-icon red">!</span><div><p>Untrusted Devices</p><strong id="stat-untrusted">—</strong></div></article>
+          <article class="metric-card"><span class="metric-icon amber">△</span><div><p>Latest Security Alert</p><strong id="stat-latest" class="metric-text">—</strong></div></article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head"><div><h3>Security Component Status</h3><p class="muted">Derived from live backend data</p></div></div>
+          <div class="component-grid" id="component-grid">
+            <div class="component-card"><span>PUF / Identity</span><strong>—</strong></div>
+            <div class="component-card"><span>Trusted Boot</span><strong>—</strong></div>
+            <div class="component-card"><span>OTA Updates</span><strong>—</strong></div>
+            <div class="component-card"><span>Authentication</span><strong>—</strong></div>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-head"><div><h3>Security Activity Timeline</h3><p class="muted">Most recent central events</p></div><button class="btn ghost small" data-page="events" type="button">View all</button></div>
+            <div class="timeline" id="timeline"><p class="empty">No security events recorded.</p></div>
+          </article>
+          <div class="stack">
+            <article class="panel compact">
+              <h3>Event Distribution</h3>
+              <div class="chart-row"><div class="donut" id="event-chart"><span class="donut-center" id="event-total">0</span></div><div class="legend" id="event-legend"><p class="empty">No data</p></div></div>
+            </article>
+            <article class="panel compact">
+              <h3>Recent Security Alerts</h3>
+              <div id="overview-alerts"><p class="empty">No alerts recorded.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel compact">
+            <div class="panel-head"><div><h3>OTA Update Summary</h3><p class="muted">Active slot and installed version</p></div><button class="btn ghost small" data-page="ota" type="button">Manage</button></div>
+            <div class="kv"><span>Active slot</span><strong id="overview-ota-slot">—</strong></div>
+            <div class="kv"><span>Installed version</span><strong id="overview-ota-version" class="mono">—</strong></div>
+            <div class="kv"><span>Signature status</span><strong id="overview-ota-signature">—</strong></div>
+            <div class="kv"><span>Rollback recorded</span><strong id="overview-ota-rollback">—</strong></div>
+          </article>
+          <article class="panel compact">
+            <div class="panel-head"><div><h3>Device Authentication</h3><p class="muted">Latest challenge-response result</p></div><button class="btn ghost small" data-page="auth" type="button">Details</button></div>
+            <div class="kv"><span>Device</span><strong id="overview-auth-device" class="mono">—</strong></div>
+            <div class="kv"><span>Latest result</span><strong id="overview-auth-result">—</strong></div>
+            <div class="kv"><span>Attempts recorded</span><strong id="overview-auth-count">0</strong></div>
+            <div class="bar-chart" id="auth-chart"><p class="empty">No authentication attempts.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- DEVICE IDENTITY -->
+      <section class="page" id="page-identity" aria-label="Device Identity">
+        <div class="section-head"><div><h2>Device Identity</h2><p>Simulated PUF identity and derived credential metadata.</p></div><div class="head-actions"><button class="btn secondary" id="identity-register" type="button">Register device</button><button class="btn ghost" id="identity-refresh" type="button">Refresh</button></div></div>
+        <div class="grid-2">
+          <article class="panel">
+            <h3>Identity Record</h3>
+            <div class="kv"><span>Device identifier</span><strong id="identity-device" class="mono">—</strong></div>
+            <div class="kv"><span>PUF simulation</span><strong id="identity-puf">—</strong></div>
+            <div class="kv"><span>Credential derivation</span><strong id="identity-credential">—</strong></div>
+            <div class="kv"><span>Registration</span><strong id="identity-registered">—</strong></div>
+            <div class="kv"><span>Credential fingerprint</span><strong id="identity-fingerprint" class="mono wrap">—</strong></div>
+            <div class="kv"><span>Registered at</span><strong id="identity-created" class="mono wrap">—</strong></div>
+          </article>
+          <article class="panel">
+            <h3>Simulation Boundaries</h3>
+            <ul class="fact-list">
+              <li><strong>Pattern source</strong><span>HMAC-SHA256 over a public, labelled software seed and the device ID.</span></li>
+              <li><strong>Credential</strong><span>HKDF-SHA256, purpose-separated; only a one-way commitment is stored.</span></li>
+              <li><strong>Not implemented</strong><span>Physical SRAM measurement, TPM, secure element, fuzzy extraction.</span></li>
+            </ul>
+            <div class="callout warning">This is not a physical PUF and provides no hardware-rooted guarantee.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRUSTED BOOT -->
+      <section class="page" id="page-boot" aria-label="Trusted Boot">
+        <div class="section-head"><div><h2>Trusted Boot</h2><p>Fail-closed verification flow.</p></div><button class="btn primary" id="boot-btn" type="button">Run full boot</button></div>
+        <article class="panel">
+          <div class="flow">
+            <div class="flow-step" data-stage="bootloader"><span class="flow-index">01</span><strong>Bootloader</strong><span class="flow-status" data-role="status">NOT CHECKED</span><p class="flow-detail" data-role="detail">Not checked yet.</p><span class="mono" data-role="digest">—</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step" data-stage="kernel"><span class="flow-index">02</span><strong>Kernel</strong><span class="flow-status" data-role="status">NOT CHECKED</span><p class="flow-detail" data-role="detail">Not checked yet.</p><span class="mono" data-role="digest">—</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step" data-stage="filesystem"><span class="flow-index">03</span><strong>Root Filesystem</strong><span class="flow-status" data-role="status">NOT CHECKED</span><p class="flow-detail" data-role="detail">Not checked yet.</p><span class="mono" data-role="digest">—</span></div>
+          </div>
+          <div class="decision-box"><span>Boot Decision</span><strong id="boot-decision" class="status-pill neutral">NOT RUN</strong><span id="boot-reason" class="muted">No boot attempt recorded.</span></div>
+          <div class="button-row">
+            <button class="btn secondary" id="verify-bootloader" type="button">Verify bootloader</button>
+            <button class="btn secondary" id="verify-kernel" type="button">Verify kernel</button>
+            <button class="btn secondary" id="verify-filesystem" type="button">Verify filesystem</button>
+          </div>
+          <div class="kv"><span>Bootloader reason</span><strong id="bootloader-reason">—</strong></div>
+          <div class="kv"><span>Kernel reason</span><strong id="kernel-reason">—</strong></div>
+          <div class="kv"><span>Filesystem reason</span><strong id="fs-reason">—</strong></div>
+          <div class="kv"><span>Filesystem detail</span><strong id="fs-checked">—</strong></div>
+          <div class="kv"><span>Image SHA-256 (bootloader)</span><strong id="bootloader-digest" class="mono wrap">—</strong></div>
+          <div class="kv"><span>Image SHA-256 (kernel)</span><strong id="kernel-digest" class="mono wrap">—</strong></div>
+          <div class="kv"><span>Stopped at</span><strong id="boot-stopped">—</strong></div>
+        </article>
+      </section>
+
+      <!-- OTA MANAGEMENT -->
+      <section class="page" id="page-ota" aria-label="OTA Management">
+        <div class="section-head"><div><h2>OTA Management</h2><p>Signed package verification, A/B slots and rollback.</p></div><button class="btn primary" id="create-package" type="button">Create signed update</button></div>
+        <article class="panel">
+          <h3>Update Lifecycle</h3>
+          <div class="lifecycle">
+            <div class="lifecycle-step" id="ota-step-package"><span>01</span><strong>Package</strong><small>Available package</small></div>
+            <div class="lifecycle-step" id="ota-step-verify"><span>02</span><strong>Signature</strong><small>Verification status</small></div>
+            <div class="lifecycle-step" id="ota-step-install"><span>03</span><strong>Installation</strong><small>Inactive slot staging</small></div>
+            <div class="lifecycle-step" id="ota-step-health"><span>04</span><strong>Health check</strong><small>Simulated outcome</small></div>
+            <div class="lifecycle-step" id="ota-step-activate"><span>05</span><strong>Activate / Rollback</strong><small>Final slot decision</small></div>
+          </div>
+        </article>
+        <div class="grid-2">
+          <article class="panel compact">
+            <h3>Current State</h3>
+            <div class="kv"><span>Active slot</span><strong id="ota-slot">—</strong></div>
+            <div class="kv"><span>Installed version</span><strong id="ota-version" class="mono">—</strong></div>
+            <div class="kv"><span>Available version</span><strong id="ota-available" class="mono">—</strong></div>
+            <div class="kv"><span>Signature status</span><strong id="ota-signature">—</strong></div>
+            <div class="kv"><span>Installation status</span><strong id="ota-install">—</strong></div>
+            <div class="kv"><span>Rollback status</span><strong id="ota-rollback">—</strong></div>
+          </article>
+          <article class="panel compact">
+            <h3>A/B Slots</h3>
+            <div class="slot-grid">
+              <div class="slot-card" id="slot-a"><strong>Slot A</strong><span>—</span><small>—</small></div>
+              <div class="slot-card" id="slot-b"><strong>Slot B</strong><span>—</span><small>—</small></div>
+            </div>
+            <div class="button-row">
+              <label class="field" for="package-select">Available update</label>
+              <select id="package-select"><option value="">No packages generated</option></select>
+              <button class="btn secondary" id="verify-package" type="button">Verify package</button>
+              <button class="btn primary" id="install-package" type="button">Install update</button>
+            </div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Update History</h3><p class="muted">Recorded by the OTA state store</p></div></div>
+          <div class="bar-chart" id="ota-chart"><p class="empty">No update events recorded.</p></div>
+          <div id="ota-history" class="history-list"><p class="empty">No update events recorded.</p></div>
+        </article>
+      </section>
+
+      <!-- AUTHENTICATION -->
+      <section class="page" id="page-auth" aria-label="Device Authentication">
+        <div class="section-head"><div><h2>Device Authentication</h2><p>Fresh nonce, HMAC-SHA256 response, constant-time verification.</p></div><button class="btn primary" id="auth-btn" type="button">Request authentication</button></div>
+        <div class="grid-2">
+          <article class="panel compact">
+            <h3>Latest Attempt</h3>
+            <div class="kv"><span>Device identifier</span><strong id="auth-device" class="mono">—</strong></div>
+            <div class="kv"><span>Request status</span><strong id="auth-status">—</strong></div>
+            <div class="kv"><span>Result</span><strong id="auth-result">—</strong></div>
+            <div class="kv"><span>Failure reason</span><strong id="auth-reason">—</strong></div>
+            <div class="kv"><span>Replay protection</span><strong id="auth-replay">—</strong></div>
+            <div class="callout info">Credentials and HMAC responses are never displayed.</div>
+          </article>
+          <article class="panel compact">
+            <h3>Authentication History</h3>
+            <div class="bar-chart" id="auth-chart-page"><p class="empty">No authentication attempts.</p></div>
+            <div id="auth-history" class="history-list"><p class="empty">No authentication attempts recorded.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECURITY TESTING -->
+      <section class="page" id="page-testing" aria-label="Security Testing">
+        <div class="section-head"><div><h2>Security Testing</h2><p>Each button performs a fixed, server-controlled simulation. No arbitrary file paths are accepted.</p></div><span class="pill red">LOCAL ONLY</span></div>
+        <article class="panel">
+          <div class="test-grid">
+            <button class="btn danger" id="test-bootloader" type="button">Simulate bootloader tampering</button>
+            <button class="btn danger" id="test-kernel" type="button">Simulate kernel tampering</button>
+            <button class="btn danger" id="test-filesystem" type="button">Simulate filesystem tampering</button>
+            <button class="btn danger" id="test-invalid-update" type="button">Test an invalid update</button>
+            <button class="btn danger" id="test-health-failure" type="button">Simulate update health failure</button>
+            <button class="btn danger" id="test-unregistered-auth" type="button">Unregistered device auth</button>
+          </div>
+          <div class="test-result" id="test-result" role="status">No security test executed in this session.</div>
+          <p class="muted">Use Reset simulation between tampering tests so each stage can be demonstrated independently.</p>
+        </article>
+      </section>
+
+      <!-- EVENT LOGS -->
+      <section class="page" id="page-events" aria-label="Event Logs">
+        <div class="section-head"><div><h2>Event Logs</h2><p>Central timestamped events with device attribution.</p></div><button class="btn ghost" id="events-refresh" type="button">Refresh</button></div>
+        <article class="panel">
+          <div class="filters">
+            <label class="field">Search<input id="event-search" type="search" placeholder="Search reason, device, description…"></label>
+            <label class="field">Mechanism<select id="event-category"><option value="">All mechanisms</option></select></label>
+            <label class="field">Result<select id="event-result"><option value="">All results</option><option value="pass">Pass</option><option value="fail">Fail</option></select></label>
+            <span class="filter-count" id="event-count">0 events</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Event type</th><th>Security mechanism</th><th>Device</th><th>Severity</th><th>Result</th></tr></thead>
+              <tbody id="events-body"><tr><td colspan="6" class="empty">No security events recorded.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+    </main>
+    <footer>PUFRoot · Software simulation — not a production security control</footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title">Confirm action</h3>
+    <p id="modal-message"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel" type="button">Cancel</button>
+      <button class="btn danger" id="modal-confirm" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

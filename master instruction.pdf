@@ -1,0 +1,381 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 5603
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 16 Tf
+18.3999999999999986 TL
+0 g
+56.6929133858267775 785.1970866141732586 Td
+(MASTER PROJECT INSTRUCTION — HARDWARE ROOT OF) Tj
+T* (TRUST) Tj
+T* (Act as a senior cybersecurity software engineer, Python developer,) Tj
+T* (embedded systems security engineer, and technical mentor.) Tj
+T* (I am developing an academic project titled:) Tj
+T* ("Hardware Root of Trust-Enabled Trusted Boot, Secure Software) Tj
+T* (Updates, and Device Authentication.") Tj
+T* (1. Project objective) Tj
+T* (Build a complete educational software simulation demonstrating six) Tj
+T* (integrated security mechanisms:) Tj
+T* () Tj
+T* (PUF-based Hardware Root of Trust simulation.) Tj
+T* (Secure Bootloader Verification.) Tj
+T* (Kernel Signature Verification.) Tj
+T* (Root Filesystem Integrity Verification.) Tj
+T* (Secure OTA Updates with A/B slots and rollback.) Tj
+T* (Device Authentication using cryptographic challenge-response.) Tj
+T* () Tj
+T* (The final application must include a web-based dashboard that displays) Tj
+T* (device identity, trust status, verification results, update status,) Tj
+T* (authentication events, and security alerts.) Tj
+T* (2. Technology stack) Tj
+T* () Tj
+T* (Python 3) Tj
+T* (FastAPI backend) Tj
+T* (HTML, CSS, JavaScript frontend) Tj
+T* (SQLite database) Tj
+T* (Python cryptography library) Tj
+T* (SHA-256 hashing) Tj
+T* (Ed25519 digital signatures) Tj
+T* (HMAC challenge-response authentication) Tj
+T* (Pytest for testing) Tj
+T* () Tj
+T* (Use stable, compatible versions of dependencies.) Tj
+T* (3. Development environment) Tj
+T* (The target environment is Windows 11 with 16 GB RAM.) Tj
+T* (Do not assume Python, Git, VS Code, or other dependencies are) Tj
+T* (installed. Check the environment first and provide exact installation) Tj
+T* (instructions where necessary.) Tj
+T* (Prefer commands compatible with Windows PowerShell.) Tj
+T* (4. Architecture) Tj
+T* (Use a modular architecture. Keep security mechanisms separate.) Tj
+T* (Proposed structure:) Tj
+T* (hardware-root-of-trust/) Tj
+T* (app/) Tj
+T* (main.py) Tj
+T* (config.py) Tj
+T* (core/) Tj
+T* (modules/) Tj
+T* (puf/) Tj
+T* (secure_boot/) Tj
+T* (kernel_verification/) Tj
+T* (filesystem_integrity/) Tj
+T* (ota/) Tj
+T* (authentication/) Tj
+T* (api/) Tj
+T* (database/) Tj
+T* (services/) Tj
+T* (static/) Tj
+T* (templates/) Tj
+T* (simulated_device/) Tj
+T* (firmware/) Tj
+T* (kernel/) Tj
+T* (rootfs/) Tj
+T* (updates/) Tj
+T* (tests/) Tj
+T* (scripts/) Tj
+T* (docs/) Tj
+T* (requirements.txt) Tj
+T* (README.md) Tj
+T* (.env.example) Tj
+T* (.gitignore) Tj
+T* (You may improve this structure if there is a strong technical reason.) Tj
+T* (Document any changes.) Tj
+T* (5. Mandatory security and accuracy rules) Tj
+T* () Tj
+T* (This is a software simulation, not a physical hardware implementation.) Tj
+T* (Clearly label the SRAM PUF as simulated.) Tj
+T* (Never claim that a fixed software pattern is a real physical PUF.) Tj
+T* (Do not create custom cryptographic algorithms.) Tj
+T* (Use established cryptographic libraries.) Tj
+T* (Do not expose private signing keys or authentication secrets through the) Tj
+T* (dashboard or API.) Tj
+T* (Never store raw private keys in the SQLite database.) Tj
+T* (Use proper key separation: signing keys, device authentication keys,) Tj
+T* (and other credentials must not be reused for unrelated purposes.) Tj
+T* (Verify signatures before accepting boot images or OTA packages.) Tj
+T* (Use constant-time comparison for HMAC verification.) Tj
+T* (Validate inputs and handle errors safely.) Tj
+T* (Do not disable verification to make a test pass.) Tj
+T* (Do not use hardcoded production credentials.) Tj
+T* (Do not silently overwrite user files.) Tj
+T* (Do not delete existing project work without asking.) Tj
+T* (Do not claim physical TPM, PUF, secure boot, or hardware-backed) Tj
+T* (protection has been implemented when it has only been simulated.) Tj
+T* () Tj
+T* (6. Required development workflow) Tj
+T* (For every phase:) Tj
+T* () Tj
+T* (Inspect the existing project.) Tj
+T* (Explain the work to be performed.) Tj
+T* (Create or modify only the necessary files.) Tj
+T* (Implement the feature.) Tj
+T* (Add automated tests.) Tj
+T* (Run the tests.) Tj
+T* (Fix implementation errors.) Tj
+T* (Update documentation.) Tj
+T* (Explain how I can run and verify the feature.) Tj
+T* (Report completed work and remaining limitations.) Tj
+T* () Tj
+T* (Do not move to another phase automatically.) Tj
+T* (Wait for my approval before beginning the next phase.) Tj
+T* (7. Quality requirements) Tj
+T* () Tj
+T* (Clean and readable code.) Tj
+T* (Modular architecture.) Tj
+T* (Meaningful variable and function names.) Tj
+T* (Type hints where appropriate.) Tj
+T* (Docstrings for important functions.) Tj
+T* (Useful logging.) Tj
+T* (Friendly error messages.) Tj
+T* (Secure default behaviour.) Tj
+T* (Beginner-friendly explanations.) Tj
+T* () Tj
+T* (8. Final expected application) Tj
+T* (The final application must demonstrate:) Tj
+T* () Tj
+T* (Device registration and simulated identity generation.) Tj
+T* (Secure bootloader signature verification.) Tj
+T* (Kernel signature verification.) Tj
+T* (Root filesystem integrity checks.) Tj
+T* (Signed OTA update verification.) Tj
+T* (A/B update slot simulation.) Tj
+T* (Automatic rollback after simulated update failure.) Tj
+T* (Device challenge-response authentication.) Tj
+T* (Controlled attack simulations.) Tj
+T* (Security event logging.) Tj
+T* (A web dashboard showing all six mechanisms.) Tj
+T* () Tj
+T* (Build this project incrementally. Prioritize correctness, security,) Tj
+T* (testability, and clarity over unnecessary complexity.) Tj
+T* () Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 3.0.1)
+/CreationDate (D:20261128124542+05'30')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000005807 00000 n 
+0000007624 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000005864 00000 n 
+0000005989 00000 n 
+0000006119 00000 n 
+0000006252 00000 n 
+0000006389 00000 n 
+0000006512 00000 n 
+0000006641 00000 n 
+0000006773 00000 n 
+0000006909 00000 n 
+0000007037 00000 n 
+0000007164 00000 n 
+0000007293 00000 n 
+0000007426 00000 n 
+0000007528 00000 n 
+0000007872 00000 n 
+0000007958 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <25C5922A198335F2A1D50721F4056AD2> <25C5922A198335F2A1D50721F4056AD2> ]
+>>
+startxref
+8062
+%%EOF
